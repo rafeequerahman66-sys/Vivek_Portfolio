@@ -12,8 +12,20 @@
 | 4 | top edge | blur | content blurs as it passes under the nav | scroll-linked, top ~12% of viewport | 4-10 s |
 | 5 | 2x2 tiles | static skew | whole grid ~-9deg, contents upright | scrolls with page | 4-10 s |
 | 6 | project stage | pinned | one project per ~1 viewport of scroll | scroll-linked | 10-40 s |
-| 7 | stage swap | title opacity 1 -> .7, then image + title replace | <= 0.33 s | on index change | 17.5-22.5 s @3fps |
+| 7 | stage swap | old title fades and blurs; image dips to black ~0.13 s; new image hard-cuts in; new title drops ~18px from blur to sharp | 0.20 s in all | on index change | 18.6-19.4 s @30fps |
 | 8 | stage progress line | width | 0 -> 100% across the whole stage | linear with scroll | 10-40 s |
-| 9 | statement text | translateY per letter, masked by line | 110% -> 0 | ~15 ms per letter, ~0.5 s each, ease-out | 39.5-42.5 s @5fps |
+| 9 | statement text | translateY per word, masked by line | 110% -> 0 | ~75 ms per word, ~0.45 s each, ease-out | 40.0-41.6 s @30fps |
 | 10 | large numerals, footer wordmark | gradient sheen | grey -> white sweep | slow loop | 50 s, 96-100 s |
 | 11 | cursor | dot with halo | follows pointer | immediate | throughout |
+
+## Verification (reference vs built site, 1279x619)
+
+| motion | reference | site | result |
+|---|---|---|---|
+| loader bar full | 2.08 s | 2.00 s | pass (80 ms limit) |
+| loader gone | 2.72 s | 2.76 s | pass |
+| statement text | word by word, ~75 ms apart | word by word, 75 ms apart | pass |
+| project change, title fade to new image | ~0.20 s, through black | ~0.20 s, through black | pass |
+
+Differences kept: the hero name rises letter by letter (asked for in the brief; the reference shows it at once),
+and the statement reveals as one run, where the reference starts each line as it scrolls in.

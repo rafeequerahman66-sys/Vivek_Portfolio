@@ -92,7 +92,7 @@ body {
   to { opacity: 0; visibility: hidden; }
 }
 
-/* ---------- Letter reveal ---------- */
+/* ---------- Text reveal ---------- */
 .word {
   display: inline-block;
   white-space: nowrap;
@@ -100,7 +100,7 @@ body {
   padding-block: 0.06em;
   margin-block: -0.06em;
 }
-.char {
+.piece {
   display: inline-block;
 }
 .hero-char {
@@ -113,12 +113,12 @@ body {
 
 /* Hidden start states only exist when a script can reveal them. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .char {
+  .piece {
     transform: translateY(112%);
-    transition: transform 0.6s var(--ease-film);
-    transition-delay: calc(var(--i) * 15ms);
+    transition: transform 0.5s var(--ease-film);
+    transition-delay: calc(var(--i) * 75ms);
   }
-  .in .char {
+  .in .piece {
     transform: none;
   }
   .hero-char {
@@ -212,6 +212,36 @@ body {
 }
 .skew-grid .upright-text {
   transform: skewX(9deg);
+}
+
+/* ---------- Project stage: old frame dips to black, new one cuts in, title drops into focus ---------- */
+.stage-image {
+  opacity: 0;
+  transition: opacity 0.06s linear;
+}
+.is-active .stage-image {
+  opacity: 1;
+  transition: opacity 0.03s linear 0.17s;
+}
+.stage-title {
+  opacity: 0;
+  filter: blur(0.6rem);
+  transform: translateY(-1.1rem);
+  transition: opacity 0.1s linear, filter 0.1s linear, transform 0s linear 0.1s;
+}
+.is-active .stage-title {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  transition: opacity 0.1s linear 0.06s, filter 0.2s ease-out 0.06s, transform 0.2s ease-out 0.06s;
+}
+.stage-meta {
+  opacity: 0;
+  transition: opacity 0.1s linear;
+}
+.is-active .stage-meta {
+  opacity: 1;
+  transition: opacity 0.2s linear 0.17s;
 }
 
 /* ---------- Breakfast with Champions panels ---------- */

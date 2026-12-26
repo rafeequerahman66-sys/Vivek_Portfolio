@@ -46,9 +46,9 @@ export function WorkStage({ projects }: { projects: Video[] }) {
           {projects.map((project, i) => {
             const active = i === index;
             return (
-              <article key={project.id} className={active ? "" : "pointer-events-none"}>
+              <article key={project.id} className={active ? "is-active" : "pointer-events-none"}>
                 <div
-                  className={`absolute inset-0 transition-[opacity,scale] ease-film ${active ? "scale-100 opacity-100 duration-300 [transition-duration:300ms,1400ms]" : "scale-110 opacity-0 duration-300"}`}
+                  className="stage-image absolute inset-0"
                 >
                   <Still video={project} sizes="100vw" />
                   <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_30%,#08080899,#08080840_60%,#080808b3)]" />
@@ -56,10 +56,10 @@ export function WorkStage({ projects }: { projects: Video[] }) {
                 <VideoLink
                   video={project}
                   onFocus={() => i !== index && goTo(i)}
-                  className={`absolute inset-0 pt-[calc(17svh+2rem)] text-center transition-opacity duration-300 ${active ? "opacity-100" : "opacity-0"}`}
+                  className="absolute inset-0 pt-[calc(17svh+2rem)] text-center"
                 >
-                  <h3 className="display px-4 text-[clamp(2.2rem,6.4vw,7.5rem)]">{project.title}</h3>
-                  <span className="absolute inset-x-[4%] bottom-32 flex flex-col items-center gap-4 md:bottom-14 md:flex-row md:items-end md:justify-between md:text-left">
+                  <h3 className="stage-title display px-4 text-[clamp(2.2rem,6.4vw,7.5rem)]">{project.title}</h3>
+                  <span className="stage-meta absolute inset-x-[4%] bottom-32 flex flex-col items-center gap-4 md:bottom-14 md:flex-row md:items-end md:justify-between md:text-left">
                     <span className="text-base leading-snug">
                       {[project.category, project.year].filter(Boolean).join(", ")}
                       {project.role && <span className="block text-paper/75">{project.role}</span>}

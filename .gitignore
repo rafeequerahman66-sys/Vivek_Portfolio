@@ -41,5 +41,6 @@ yarn-error.log*
 next-env.d.ts
 
 # reference captures
-.reanimate/*/ref
+.reanimate/*/ref*
 .reanimate/*/clone*
+.reanimate/*/compare*

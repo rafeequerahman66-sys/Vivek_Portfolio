@@ -1,7 +1,10 @@
-/** Splits text into masked letters. Reveals when an ancestor with `data-reveal` enters the viewport. */
-export function SplitText({ children, charClass = "char" }: { children: string; charClass?: string }) {
+/**
+ * Splits text into masked pieces that rise into place when an ancestor with `data-reveal` enters the viewport.
+ * Words by default, as in the reference; letters for the hero name.
+ */
+export function SplitText({ children, by = "word", pieceClass = "" }: { children: string; by?: "word" | "letter"; pieceClass?: string }) {
   const words = children.split(" ");
-  const starts = words.map((_, w) => words.slice(0, w).join("").length);
+  const starts = words.map((_, w) => (by === "word" ? w : words.slice(0, w).join("").length));
   return (
     <>
       <span className="sr-only">{children}</span>
@@ -9,9 +12,9 @@ export function SplitText({ children, charClass = "char" }: { children: string; 
         {words.map((word, w) => (
           <span key={w}>
             <span className="word">
-              {[...word].map((c, i) => (
-                <span key={i} className={charClass} style={{ "--i": starts[w] + i } as React.CSSProperties}>
-                  {c}
+              {(by === "word" ? [word] : [...word]).map((piece, i) => (
+                <span key={i} className={`piece ${pieceClass}`} style={{ "--i": starts[w] + i } as React.CSSProperties}>
+                  {piece}
                 </span>
               ))}
             </span>

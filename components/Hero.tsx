@@ -18,7 +18,7 @@ export function Hero() {
 
       <div className="gutter relative pb-20 md:pb-24">
         <h1 className="display text-[20.5vw] leading-[0.86] md:whitespace-nowrap md:text-[11.35vw]">
-          <SplitText charClass="char hero-char">{`${first} ${last}`}</SplitText>
+          <SplitText by="letter" pieceClass="hero-char">{`${first} ${last}`}</SplitText>
         </h1>
         <div className="hero-late mt-5 flex flex-col gap-2 md:mt-7 md:flex-row md:items-baseline md:justify-between">
           <p className="label">{site.profession}</p>
