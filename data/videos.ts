@@ -58,11 +58,12 @@ export const musicAndShorts = [chennaiPonnu, inam, ulnenjile, parvathy, kallavan
 export const orangeHealth: Video = { id: "4eutd74K_b8", title: "Our eMedics. Our Stars.", category: "Orange Health Labs", still: 1 };
 
 const bwc = "Breakfast with Champions";
-export const champions: Video[] = [
-  { id: "rY7qab1e6qw", title: "Rahul Dravid", category: `${bwc}, S9 E5`, still: 1 },
-  { id: "KrAuggjzV9w", title: "Shafali Verma", category: `${bwc}, S9 E6`, still: 2, focus: 62 },
-  { id: "lu0-4dGhRNE", start: 7, title: "Arshdeep Singh", category: `${bwc}, S9 E2`, still: 2 },
-  { id: "NXBbU5Olggw", start: 313, title: "Abhishek Sharma", category: `${bwc}, S9 E1`, still: 2, focus: 62 },
+/** Photos are 1080p frames from the episodes, the highest quality published. */
+export const champions: (Omit<Video, "still"> & { photo: string })[] = [
+  { id: "rY7qab1e6qw", title: "Rahul Dravid", category: `${bwc}, S9 E5`, photo: "/champions/rahul-dravid.jpg" },
+  { id: "KrAuggjzV9w", title: "Shafali Verma", category: `${bwc}, S9 E6`, photo: "/champions/shafali-verma.jpg", focus: 65 },
+  { id: "lu0-4dGhRNE", start: 7, title: "Arshdeep Singh", category: `${bwc}, S9 E2`, photo: "/champions/arshdeep-singh.jpg" },
+  { id: "NXBbU5Olggw", start: 313, title: "Abhishek Sharma", category: `${bwc}, S9 E1`, photo: "/champions/abhishek-sharma-wide.jpg" },
 ];
 
 export const podcasts: Video[] = [

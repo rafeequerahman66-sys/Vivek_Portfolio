@@ -1,6 +1,6 @@
+import Image from "next/image";
 import { champions } from "@/data/videos";
 import { SplitText } from "./SplitText";
-import { Still } from "./Still";
 import { VideoLink } from "./VideoLink";
 
 export function BreakfastWithChampions() {
@@ -22,11 +22,11 @@ export function BreakfastWithChampions() {
             <VideoLink video={video} className="block">
               <span className="shot block h-[118vw] rounded-lg md:h-[44vw] md:max-h-[88vh]">
                 <span className="frame">
-                  <Still video={video} sizes="(min-width: 768px) 60vw, 180vw" />
+                  <Image src={video.photo} alt="" fill sizes="(min-width: 768px) 50vw, 130vw" className="object-cover" style={{ objectPosition: `${video.focus ?? 50}% 50%` }} />
                   <span className="absolute inset-0 bg-linear-to-t from-ink/85 to-transparent to-50%" />
                 </span>
-                <span className="absolute inset-x-5 bottom-5 md:inset-x-6 md:bottom-6">
-                  <span className="display block w-min text-[clamp(1.5rem,2.3vw,2.7rem)]">{video.title}</span>
+                <span className="absolute inset-x-5 bottom-5 md:inset-x-3 xl:inset-x-6 xl:bottom-6">
+                  <span className="display block w-min text-[1.5rem] md:text-[clamp(1rem,2vw,2.7rem)]">{video.title}</span>
                   <span className="mt-3 block text-base text-paper/85">{video.category.split(", ")[1]}</span>
                 </span>
               </span>

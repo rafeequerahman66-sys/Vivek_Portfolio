@@ -1,7 +1,7 @@
 import { type Video, watchUrl } from "@/data/videos";
 
 /** A plain YouTube link. VideoDialog upgrades it to an in-page player when embedding is allowed. */
-export function VideoLink({ video, ...props }: { video: Video } & React.ComponentProps<"a">) {
+export function VideoLink({ video, ...props }: { video: Omit<Video, "still"> } & React.ComponentProps<"a">) {
   return (
     <a
       {...props}
