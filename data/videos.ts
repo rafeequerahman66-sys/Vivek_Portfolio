@@ -13,8 +13,17 @@ export type Video = {
   zoom?: number;
   /** Horizontal focus in percent, for narrow crops. Defaults to the centre. */
   focus?: number;
+  /** false when YouTube has no 1280px thumbnail for it, only 640px. */
+  hdThumbnail?: boolean;
   /** false when the owner has disabled embedding, so the link opens YouTube. */
   embed?: boolean;
+};
+
+/** A project on the Selected Work stage, with its official artwork or best frame. */
+export type StageProject = Video & {
+  art: string;
+  /** 2:3 poster for portrait screens. */
+  poster?: string;
 };
 
 export const watchUrl = (v: Pick<Video, "id" | "start">) =>
@@ -23,18 +32,28 @@ export const watchUrl = (v: Pick<Video, "id" | "start">) =>
 export const stillUrl = (v: Pick<Video, "id" | "still">) =>
   `https://i.ytimg.com/vi/${v.id}/maxres${v.still}.jpg`;
 
+/** The thumbnail published on YouTube, title artwork included. */
+export const thumbnailUrl = (v: Pick<Video, "id" | "hdThumbnail">) =>
+  `https://i.ytimg.com/vi/${v.id}/${v.hdThumbnail === false ? "sd" : "maxres"}default.jpg`;
+
 // Roles and years below come from the credits published with each video on YouTube.
 export const footage: Video = { id: "sX48jFi-X9U", start: 36, title: "Footage", category: "Malayalam feature film", year: "2024", still: 1, zoom: 1.1 };
 export const dearStudents: Video = { id: "x8P484NvOnk", title: "Dear Students", category: "Malayalam feature film", still: 1, zoom: 1.37 };
 export const pennuCase: Video = { id: "BlJqxLjDMns", title: "Pennu Case", category: "Malayalam feature film", year: "2026", still: 3, zoom: 1.13, focus: 22 };
 const chennaiPonnu: Video = { id: "6ZnWMzLcrHE", title: "Chennai Ponnu", category: "Music video", year: "2025", role: "Associate Cinematographer", still: 3, zoom: 1.37 };
-const parvathy: Video = { id: "deHLahtDdHM", start: 53, title: "Parvathy", category: "Malayalam short film", year: "2017", role: "Director of Photography", still: 1, zoom: 1.28, focus: 88 };
+const parvathy: Video = { id: "deHLahtDdHM", start: 53, title: "Parvathy", category: "Malayalam short film", year: "2017", role: "Director of Photography", still: 1, zoom: 1.28, focus: 88, hdThumbnail: false };
 export const inam: Video = { id: "BOEOWdp0DYA", start: 2, title: "Inam", category: "Malayalam short film", year: "2017", role: "Cinematography, with Avinash P Chandran", still: 2, zoom: 1.37 };
 const ulnenjile: Video = { id: "bSTINlyexTE", start: 712, title: "Ulnenjile", category: "Malayalam short film", year: "2024", role: "Cinematographer, with Vinu Vikram & Sekharaj Sekharan", still: 2, zoom: 1.37, focus: 30, embed: false };
-const kallavandi: Video = { id: "WVbVuxYTuxA", title: "Kallavandi", category: "Malayalam short film", year: "2020", role: "Cinematography", still: 2, zoom: 1.37 };
+const kallavandi: Video = { id: "WVbVuxYTuxA", title: "Kallavandi", category: "Malayalam short film", year: "2020", role: "Cinematography", still: 2, zoom: 1.37, hdThumbnail: false };
 
-export const selectedWork = [footage, dearStudents, pennuCase, chennaiPonnu, parvathy];
-export const musicAndShorts = [chennaiPonnu, parvathy, inam, ulnenjile, kallavandi];
+export const selectedWork: StageProject[] = [
+  { ...footage, art: "/work/footage.jpg", poster: "/posters/footage.jpg" },
+  { ...dearStudents, art: "/work/dear-students.jpg", poster: "/posters/dear-students.jpg" },
+  { ...pennuCase, art: "/work/pennu-case.jpg", poster: "/posters/pennu-case.jpg" },
+  { ...chennaiPonnu, art: "/work/chennai-ponnu.jpg" },
+  { ...parvathy, art: "/work/parvathy.jpg" },
+];
+export const musicAndShorts = [chennaiPonnu, inam, ulnenjile, parvathy, kallavandi];
 
 export const orangeHealth: Video = { id: "4eutd74K_b8", title: "Our eMedics. Our Stars.", category: "Orange Health Labs", still: 1 };
 

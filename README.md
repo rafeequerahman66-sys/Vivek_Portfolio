@@ -16,7 +16,8 @@ Set `NEXT_PUBLIC_SITE_URL` to the live address before building, so the sitemap, 
 |---|---|
 | Bio, contact, social links, services, awards, showreel | `data/site.ts` |
 | Every video, credit and year | `data/videos.ts` |
-| Feature films | `data/filmography.ts` |
+| Selected Work artwork | `selectedWork` in `data/videos.ts`, images in `public/work` |
+| Feature films | `data/filmography.ts`, posters in `public/posters` |
 | Photo categories and behind-the-scenes frames | `data/photography.ts` |
 
 Fields set to `null` are unconfirmed and stay hidden until you fill them in.

@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Video } from "@/data/videos";
-import { Still } from "./Still";
+import Image from "next/image";
+import type { StageProject } from "@/data/videos";
 import { VideoLink } from "./VideoLink";
 
-/** Pinned full-bleed stage: scrolling cuts from one project to the next. */
-export function WorkStage({ projects }: { projects: Video[] }) {
+/** Pinned stage: scrolling cuts from one project to the next. Artwork is shown whole over a blurred copy of itself. */
+export function WorkStage({ projects }: { projects: StageProject[] }) {
   const section = useRef<HTMLElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
@@ -37,9 +37,9 @@ export function WorkStage({ projects }: { projects: Video[] }) {
 
   return (
     <section ref={section} id="work" aria-labelledby="work-title" className="relative" style={{ height: `${projects.length * 90 + 100}svh` }}>
-      <div className="sticky top-0 h-svh p-2">
+      <div className="sticky top-0 h-svh p-2 [--title:max(min(7.7vw,1.9rem),min(5vw,9svh,5.5rem))] [--top:max(11svh,5.25rem)]">
         <div className="relative h-full overflow-hidden rounded-lg bg-[#111]">
-          <h2 id="work-title" className="label absolute inset-x-0 top-[17%] z-10 text-center text-paper/70">
+          <h2 id="work-title" className="label absolute inset-x-0 top-(--top) z-10 text-center text-paper/70">
             Selected work
           </h2>
 
@@ -47,18 +47,21 @@ export function WorkStage({ projects }: { projects: Video[] }) {
             const active = i === index;
             return (
               <article key={project.id} className={active ? "is-active" : "pointer-events-none"}>
-                <div
-                  className="stage-image absolute inset-0"
-                >
-                  <Still video={project} sizes="100vw" />
-                  <div className="absolute inset-0 bg-[radial-gradient(90%_80%_at_50%_30%,#08080899,#08080840_60%,#080808b3)]" />
+                <div className="stage-image absolute inset-0">
+                  <Image src={project.art} alt="" fill sizes="20vw" className="scale-125 object-cover blur-2xl brightness-[0.25]" />
+                  <div className="absolute inset-x-[4%] top-[calc(var(--top)+2.75rem+var(--title))] bottom-52 md:bottom-32">
+                    <Image src={project.art} alt="" fill sizes="(min-width: 1024px) 70vw, 92vw" className={`object-contain ${project.poster ? "[@media(max-aspect-ratio:3/4)]:hidden" : ""}`} />
+                    {project.poster && (
+                      <Image src={project.poster} alt="" fill sizes="80vw" className="hidden object-contain [@media(max-aspect-ratio:3/4)]:block" />
+                    )}
+                  </div>
                 </div>
                 <VideoLink
                   video={project}
                   onFocus={() => i !== index && goTo(i)}
-                  className="absolute inset-0 pt-[calc(17svh+2rem)] text-center"
+                  className="absolute inset-0 pt-[calc(var(--top)+1.75rem)] text-center"
                 >
-                  <h3 className="stage-title display px-4 text-[clamp(2.2rem,6.4vw,7.5rem)]">{project.title}</h3>
+                  <h3 className="stage-title display px-4 text-(length:--title)">{project.title}</h3>
                   <span className="stage-meta absolute inset-x-[4%] bottom-32 flex flex-col items-center gap-4 md:bottom-14 md:flex-row md:items-end md:justify-between md:text-left">
                     <span className="text-base leading-snug">
                       {[project.category, project.year].filter(Boolean).join(", ")}
